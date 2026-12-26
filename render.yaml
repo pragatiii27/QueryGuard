@@ -1,0 +1,30 @@
+# Hosted version on Render. docs/DEPLOY.md explains every step.
+services:
+  - type: web
+    name: queryguard-ai
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/v1/health/live
+    envVars:
+      - { key: APP_ENV, value: production }
+      - { key: ALLOW_PRIVATE_DB_HOSTS, value: "false" }
+      - { key: ALLOW_UI_EVALUATIONS, value: "false" }
+      - { key: DB_REQUIRE_TLS, value: "true" }
+      - { key: DB_PORT, value: "5432" }
+
+      # Render asks for these once. Type them there, never in this file.
+      - { key: DB_HOST, sync: false }
+      - { key: POSTGRES_DB, sync: false }
+      - { key: POSTGRES_USER, sync: false }
+      - { key: POSTGRES_PASSWORD, sync: false }
+      - { key: LLM_PROVIDER, sync: false }
+      - { key: LLM_MODEL, sync: false }
+      - { key: LLM_API_KEY, sync: false }
+
+      # Render makes these up and keeps them.
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: CREDENTIAL_KEYS, generateValue: true }
+      - { key: OWNER_DB_PASSWORD, generateValue: true }
+      - { key: APP_DB_PASSWORD, generateValue: true }
+      - { key: DEMO_OWNER_DB_PASSWORD, generateValue: true }
+      - { key: READONLY_DB_PASSWORD, generateValue: true }

@@ -1,0 +1,115 @@
+@import "tailwindcss";
+@import "@fontsource/ibm-plex-sans/latin-400.css";
+@import "@fontsource/ibm-plex-sans/latin-500.css";
+@import "@fontsource/ibm-plex-sans/latin-600.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+
+/* Every colour of the product. Change the look here and nowhere else. */
+/* Black and silver. Colour is kept for charts and for things that went wrong. */
+:root {
+  color-scheme: light;
+  --page: #f0f0f2;
+  --surface: #ffffff;
+  --sunken: #ececef;
+  --ink: #0a0a0b;
+  --muted: #5a5a63;
+  --line: #d5d5da;
+  --brand: #18181b;
+  --brand-ink: #ffffff;
+  --brand-wash: #e2e2e7;
+  --bad: #b3261e;
+  --bad-wash: #fbeae9;
+  --warn: #7d4e00;
+  --warn-wash: #fcf1dc;
+  --chart-grid: #e6e6ea;
+  --series-solo: #45454d;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #000000;
+  --surface: #0c0c0e;
+  --sunken: #18181b;
+  --ink: #f4f4f5;
+  --muted: #a0a0a8;
+  --line: #2a2a2f;
+  --brand: #e2e2e7;
+  --brand-ink: #09090b;
+  --brand-wash: #2a2a30;
+  --bad: #f5908a;
+  --bad-wash: #361a1b;
+  --warn: #e6b45c;
+  --warn-wash: #2f2513;
+  --chart-grid: #222226;
+  --series-solo: #c4c4cc;
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+}
+
+@theme inline {
+  --font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-wash: var(--brand-wash);
+  --color-bad: var(--bad);
+  --color-bad-wash: var(--bad-wash);
+  --color-warn: var(--warn);
+  --color-warn-wash: var(--warn-wash);
+}
+
+@theme {
+  --animate-scan: scan 1.4s ease-in-out infinite;
+  --animate-open: open 180ms ease-out;
+  @keyframes scan {
+    from {
+      transform: translateX(-100%);
+    }
+    to {
+      transform: translateX(350%);
+    }
+  }
+  @keyframes open {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+}
+
+@layer base {
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font-sans);
+  }
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  select {
+    cursor: pointer;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

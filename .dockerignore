@@ -1,0 +1,11 @@
+*
+!backend
+!frontend
+!start-hosted.sh
+**/.env*
+**/.venv
+**/node_modules
+**/dist
+**/__pycache__
+**/.*_cache
+backend/tests
